@@ -1,0 +1,31 @@
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+
+# secrets
+.env
+.env.local
+
+# data (large, regenerate locally)
+data/raw/*
+!data/raw/.gitkeep
+data/chroma/
+*.gguf
+*.bin
+*.safetensors
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# node (week 2)
+node_modules/
+dist/
+build/
