@@ -1,0 +1,67 @@
+"""
+server.py
+fastapi backend exposing /ask and /health endpoints.
+run: uvicorn backend.server:app --reload --port 8000
+"""
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from backend.llm import answer
+from backend.retrieve import Retriever
+from backend.config import TOP_K
+
+
+app = FastAPI(title="arxiv assistant", version="0.1")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # tighten for production
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# load retriever once at startup (embedding model is heavy)
+print("starting up: loading retriever...")
+retriever = Retriever()
+print("ready.\n")
+
+
+class AskRequest(BaseModel):
+    query: str = Field(..., min_length=3, max_length=500)
+    top_k: int = Field(default=TOP_K, ge=1, le=15)
+
+
+class Source(BaseModel):
+    paper_id: str
+    title: str
+    section: str
+
+
+class AskResponse(BaseModel):
+    answer: str
+    model: str
+    sources: list[Source]
+    retrieved_count: int
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "chunks": retriever.collection.count()}
+
+
+@app.post("/ask", response_model=AskResponse)
+def ask(req: AskRequest):
+    try:
+        retrieved = retriever.retrieve(req.query, top_k=req.top_k)
+        if not retrieved:
+            raise HTTPException(status_code=404, detail="no results retrieved")
+        result = answer(req.query, retrieved)
+        return AskResponse(
+            answer=result["answer"],
+            model=result["model"],
+            sources=result["sources"],
+            retrieved_count=len(retrieved),
+        )
+    except RuntimeError as e:
+        raise HTTPException(status_code=500, detail=str(e))

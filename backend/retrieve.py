@@ -6,7 +6,10 @@ run as cli: python backend/retrieve.py
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-from config import CHROMA_DIR, EMBEDDING_MODEL, COLLECTION_NAME, TOP_K
+try:
+    from backend.config import CHROMA_DIR, EMBEDDING_MODEL, COLLECTION_NAME, TOP_K
+except ImportError:
+    from config import CHROMA_DIR, EMBEDDING_MODEL, COLLECTION_NAME, TOP_K
 
 
 class Retriever:
