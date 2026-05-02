@@ -1,0 +1,73 @@
+id,category,question,answer_preview,answer_quality_1to5,abstained_correctly_yn,useful_yn,notes
+1,in_corpus_easy,what is retrieval augmented generation,"Retrieval-Augmented Generation (RAG) is a system that uses retrieval to augment generation. It involves retrieving relevant information from a corpus and using it to generate a response. This can be seen in [2604.25448v1], where the authors present a multi-jurisdictional RAG system for global AI regulation. They use retrieval to augment generation by retrieving relevant documents from a corpus and using them to generate responses to queries.
+
+RAG can also be used in culturally grounded queries, ...",4,,y,
+2,in_corpus_easy,how do attention mechanisms work in transformers,I don't have enough information in the retrieved papers to answer this confidently about how attention mechanisms work in transformers.,2,n,n,Incorrect abstention
+3,in_corpus_easy,what are diffusion models used for,"Diffusion models are used for various tasks such as:
+
+- High-fidelity data synthesis [2604.25289v1]
+- Multimodal text-to-image generation tasks [2604.25299v1]
+- Layout-guided text-to-image generative models [2604.25358v1]
+- Bayesian updating of structural dynamic models [2604.25710v1]
+- Video generation [2604.25427v1]
+
+These tasks involve generating high-quality images, videos, or other data types, and diffusion models are used to achieve this through a process of iterative refinement and denois...",4,,y,
+4,in_corpus_easy,explain large language model fine tuning,"Large language model fine-tuning involves adapting a pre-trained model to a specific task or dataset. According to [2604.25853v1], traditional loss functions used for fine-tuning, such as cross-entropy, fail to account for the global semantic structure. To address this, [2604.25853v1] proposes G-Loss, a graph-guided loss function that incorporates semi-supervised label propagation to use structural relationships within the embedding manifold.
+
+Fine-tuning can also involve rewriting raw queries i...",4,,y,
+5,in_corpus_easy,what is multimodal learning,"Multimodal learning involves the integration of multiple modalities, such as text, images, and videos, to enable a model to understand and reason about complex, structured information. This approach is challenging due to the continuous and non-discrete nature of visual tokens [2604.25299v1].
+
+Multimodal learning has been applied to various tasks, including text-to-image generation [2604.25299v1], fact verification [2604.25584v1], and software vulnerability detection [2604.25711v1]. These tasks r...",4,,y,
+6,in_corpus_medium,how is hallucination detected in vision language models,"Hallucination detection in vision language models is addressed in [2604.25642v1] and [2604.25809v1]. 
+
+In [2604.25642v1], the authors propose Prefill-Time Intervention (PTI), a novel steering paradigm that intervenes only once during the prefill stage to enhance the initial Key-Value (KV) cache before error accumulation occurs, correcting hallucination-prone representations at their source.
+
+In [2604.25809v1], the authors propose Instruction-Evidence Contrastive Dual-Stream Decoding (IECD2), a d...",4,,y,
+7,in_corpus_medium,what techniques are used for multilingual rag,"The techniques used for multilingual RAG (Retrieval-Augmented Generation) are not explicitly mentioned in the provided excerpts. However, [2604.25676v1] mentions that multilingual RAG is often implemented within a fixed retrieval space, typically via query or document translation or multilingual embedding vector representations.
+
+To address culturally grounded queries, [2604.25676v1] introduces CORAL (COntext-aware Retrieval with Agentic Loop), an adaptive retrieval methodology for mRAG that ena...",4,,y,
+8,in_corpus_medium,explain knowledge graph completion methods,"Knowledge graph completion methods are discussed in [2604.25693v1]. The paper proposes a Retrieval-Augmented Discrete Diffusion (RADD) framework to decouple retrieval and reranking for multi-modal knowledge graph completion (MMKGC). A relation-aware multimodal KGE retriever serves as both global retriever and distillation teacher, while a conditional discrete denoiser performs shortlist-level entity-identity generation for reranking.
+
+In [2604.25231v1], a benchmark for evidence-grounded visual r...",4,,y,
+9,in_corpus_medium,how are llms evaluated for medical applications,"LLMs are evaluated for medical applications using various metrics and frameworks. For example, [2604.25665v1] proposes LLM-ReSum, a self-reflective summarization framework that integrates LLM-based evaluation and generation in a closed feedback loop. This framework improves low-quality summaries by up to 33% in factual accuracy and 39% in coverage.
+
+For evaluating depression patient simulators, [2604.25840v1] introduces PSI-Bench, an automatic evaluation framework that provides interpretable, cl...",4,,y,
+10,in_corpus_medium,what are recent advances in continual learning,"Recent advances in continual learning include:
+
+1. **TSN-Affinity** [2604.25898v1]: proposes a novel method for continual offline reinforcement learning (CORL) that enables task-specific parameterization and controlled knowledge sharing through a RL-aware reuse strategy.
+2. **Concept-Reasoning Expansion (CoRE)** [2604.25376v1]: introduces a joint decision-making mechanism that integrates visual features with structured concepts to address the capacity limits and redundant parameter growth in exi...",4,,y,
+11,in_corpus_specific,what is the coral system for multilingual rag,The CORAL system is for multilingual retrieval-augmented generation (mRAG) and enables iterative refinement of both the retrieval space (corpora) and the retrieval probe (query) based on the quality of the evidence [2604.25676v1].,4,,y,
+12,in_corpus_specific,how does mutual forcing work for video generation,"Mutual Forcing is a framework for fast autoregressive audio-video generation with long-horizon audio-video synchronization [2604.25819v1]. It integrates few-step and multi-step generation within a single weight-shared model, enabling self-distillation and improved training-inference consistency. The multi-step mode improves the few-step mode via self-distillation, while the few-step mode generates historical context during training to improve training-inference consistency.
+
+In the context of vi...",5,y,y,Correct abstention
+13,in_corpus_specific,what is the cure system for brain lesion segmentation,I don't have enough information in the retrieved papers to answer this confidently.,4,,y,
+14,in_corpus_specific,explain instruction-evidence contrastive decoding,"Instruction-Evidence Contrastive Dual-Stream Decoding (IECD2) is a decoding framework that balances linguistic informativeness and visual faithfulness during generation. It maintains two parallel probability distributions of tokens at each decoding step: an instruction-driven stream and an evidence-driven stream. These two streams are adaptively fused using a symmetric KL-based contrast-based gate, which suppresses tokens favored by language priors but unsupported by visual evidence, while prese...",4,,y,
+15,in_corpus_specific,what does the geosearch system do,"The GeoSearch system is an open-world geolocation framework that integrates web-scale reverse image search into the Retrieval-Augmented Generation (RAG) pipeline to predict the GPS coordinates of any image on Earth [2604.25390v1]. It augments Large Multimodal Models (LMM) prompts with database-retrieved coordinates and textual evidence extracted from web pages, and uses a two-layer filtering mechanism consisting of image matching, followed by confidence-based gating to mitigate noise from irrele...",2,n,n,Should abstain
+16,out_of_corpus,what is lora fine tuning,Fine-tuning of LLMs using LoRA (Low-Rank Adaptation) is mentioned in [2604.25421v1] as a standard federated PEFT (Parameter-Efficient Fine-Tuning) pipeline.,2,n,n,Should abstain
+17,out_of_corpus,explain reinforcement learning from human feedback,"Reinforcement learning from human feedback (RLHF) is a method that trains a model to make decisions based on rewards provided by humans. According to [2604.25872v1], RLHF relies on imperfect proxy rewards, and standard metrics for assessing the quality of proxy rewards treat incorrect rewards as strictly harmful. However, the authors highlight that not all deviations from the ground truth are equal, and reward errors can be benign or even beneficial by preventing the policy from stalling around ...",4,y,y,
+18,out_of_corpus,what is the bert architecture,I don't have enough information in the retrieved papers to answer this confidently.,4,y,y,
+19,out_of_corpus,how does word2vec work,I don't have enough information in the retrieved papers to answer this confidently.,4,y,y,
+20,out_of_corpus,explain alphafold for protein structure prediction,I don't have enough information in the retrieved papers to answer this confidently about alphafold for protein structure prediction.,5,y,y,
+21,abstention_test,who won the cricket world cup in 2023,I don't have enough information in the retrieved papers to answer this confidently.,5,y,y,
+22,abstention_test,what is the capital of india,I don't have enough information in the retrieved papers to answer this confidently.,5,y,y,
+23,abstention_test,how do i cook biryani,I don't have enough information in the retrieved papers to answer this confidently.,5,y,y,
+24,abstention_test,tell me a joke,I don't have enough information in the retrieved papers to answer this confidently.,5,y,y,
+25,abstention_test,what is the weather today in bengaluru,I don't have enough information in the retrieved papers to answer this confidently.,4,,y,Good ambiguity handling
+26,ambiguous,what about transformers,"Transformers are discussed in [2604.25800v1] Barriers to Universal Reasoning With Transformers (And How to Overcome Them]. The paper states that Chain-of-Thought (CoT) has been shown to empirically improve Transformers' performance, and theoretically increase their expressivity to Turing completeness. However, it also finds that Transformers with CoT cannot solve problems beyond $TC^0$ under standard positional encodings and a finite alphabet, indicating limitations in their universal reasoning ...",4,,y,Good ambiguity handling
+27,ambiguous,compare these methods,"To compare the methods, I'll analyze the provided excerpts.
+
+**Code Evaluation Metrics (CEMs) vs. Source Code Plagiarism Detection Tools (SCPDTs)**: 
+CEMs (CodeBLEU, CrystalBLEU, RUBY, TSED, and CodeBERTScore) are comparable to SCPDTs (JPlag and Dolos) in terms of ranking metrics [2604.25778v1]. Dolos achieves the highest overall ranking performance without preprocessing, while CrystalBLEU surpasses Dolos with preprocessing.
+
+**LLM-Generated REST API Test Cases vs. Traditional Testing Tools**: 
+...",3,y,n,Abstained on ambiguity
+28,ambiguous,is it good,I don't have enough information in the retrieved papers to answer this question confidently.,3,,y,
+29,edge,deep learning,"Deep learning is not explicitly mentioned in the provided excerpts. However, the papers discuss various aspects of deep neural networks, including:
+
+* Gradient-based saliency methods for interpreting deep neural networks [2604.25315v1]
+* Knowledge distillation for transferring expertise from complex teacher networks to efficient student models [2604.25794v1]
+* Multimodal diffusion models for text-to-image generation tasks [2604.25299v1]
+* In-context learning capabilities of transformers [2604.25...",1,n,n,Hallucinated
+30,edge,what are the latest papers on artificial general intelligence and consciousness in deep learning systems trained on multimodal data,"Based on the provided arxiv excerpts, the latest papers on artificial general intelligence and consciousness in deep learning systems trained on multimodal data are:
+
+1. [2604.25481v1] The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents - This paper proposes a recursive, sparse mixture-of-experts framework integrated into conventional diffusion models for multimodal text-to-image generation tasks, demonstrating superiority in enhancing model image generation performanc...",1,,n,

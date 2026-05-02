@@ -1,0 +1,16 @@
+============================================================
+HUMAN EVAL REPORT
+============================================================
+questions rated:           30 / 30
+average answer quality:    3.73 / 5
+useful answers:            24/30 (80%)
+correct abstention rate:   10/14 (71%)
+
+quality by category:
+  in_corpus_easy             n= 5  avg=3.60
+  in_corpus_medium           n= 5  avg=4.00
+  in_corpus_specific         n= 5  avg=3.80
+  out_of_corpus              n= 5  avg=3.80
+  abstention_test            n= 5  avg=4.80
+  ambiguous                  n= 3  avg=3.33
+  edge                       n= 2  avg=1.00

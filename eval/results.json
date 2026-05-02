@@ -1,0 +1,1112 @@
+[
+  {
+    "id": 1,
+    "category": "in_corpus_easy",
+    "question": "what is retrieval augmented generation",
+    "answer": "Retrieval-Augmented Generation (RAG) is a system that uses retrieval to augment generation. It involves retrieving relevant information from a corpus and using it to generate a response. This can be seen in [2604.25448v1], where the authors present a multi-jurisdictional RAG system for global AI regulation. They use retrieval to augment generation by retrieving relevant documents from a corpus and using them to generate responses to queries.\n\nRAG can also be used in culturally grounded queries, as seen in [2604.25676v1], where the authors introduce CORAL, an adaptive retrieval methodology for mRAG that enables iterative refinement of both the retrieval space and the retrieval probe based on the quality of the evidence.\n\nRAG models can also be trained to be more faithful to the context by using datasets such as Faithfulness-QA [2604.25313v1], which is designed to measure context-grounding behavior in RAG systems.\n\nOverall, RAG is a system that uses retrieval to augment generation, and it has been applied in various domains, including global AI regulation, culturally grounded queries, and knowledge graph completion.",
+    "sources": [
+      {
+        "paper_id": "2604.25448v1",
+        "title": "Navigating Global AI Regulation: A Multi-Jurisdictional Retrieval-Augmented Generation System",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25676v1",
+        "title": "CORAL: Adaptive Retrieval Loop for Culturally-Aligned Multilingual RAG",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25313v1",
+        "title": "Faithfulness-QA: A Counterfactual Entity Substitution Dataset for Training Context-Faithful RAG Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25693v1",
+        "title": "RADD: Retrieval-Augmented Discrete Diffusion for Multi-Modal Knowledge Graph Completion",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25390v1",
+        "title": "GeoSearch: Augmenting Worldwide Geolocalization with Web-Scale Reverse Image Search and Image Matching",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 17.27,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 2,
+    "category": "in_corpus_easy",
+    "question": "how do attention mechanisms work in transformers",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently about how attention mechanisms work in transformers.",
+    "sources": [
+      {
+        "paper_id": "2604.25858v1",
+        "title": "Investigation into In-Context Learning Capabilities of Transformers",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25570v1",
+        "title": "Vision SmolMamba: Spike-Guided Token Pruning for Energy-Efficient Spiking State-Space Vision Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25800v1",
+        "title": "Barriers to Universal Reasoning With Transformers (And How to Overcome Them)",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25299v1",
+        "title": "The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25642v1",
+        "title": "Prefill-Time Intervention for Mitigating Hallucination in Large Vision-Language Models",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 2.28,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 3,
+    "category": "in_corpus_easy",
+    "question": "what are diffusion models used for",
+    "answer": "Diffusion models are used for various tasks such as:\n\n- High-fidelity data synthesis [2604.25289v1]\n- Multimodal text-to-image generation tasks [2604.25299v1]\n- Layout-guided text-to-image generative models [2604.25358v1]\n- Bayesian updating of structural dynamic models [2604.25710v1]\n- Video generation [2604.25427v1]\n\nThese tasks involve generating high-quality images, videos, or other data types, and diffusion models are used to achieve this through a process of iterative refinement and denoising.",
+    "sources": [
+      {
+        "paper_id": "2604.25289v1",
+        "title": "Exploring Time Conditioning in Diffusion Generative Models from Disjoint Noisy Data Manifolds",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25299v1",
+        "title": "The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25358v1",
+        "title": "Benchmarking Layout-Guided Diffusion Models through Unified Semantic-Spatial Evaluation in Closed and Open Settings",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25710v1",
+        "title": "Adaptive Meta-Learning Stochastic Gradient Hamiltonian Monte Carlo Simulation for Bayesian Updating of Structural Dynamic Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25427v1",
+        "title": "A Systematic Post-Train Framework for Video Generation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 2.03,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 4,
+    "category": "in_corpus_easy",
+    "question": "explain large language model fine tuning",
+    "answer": "Large language model fine-tuning involves adapting a pre-trained model to a specific task or dataset. According to [2604.25853v1], traditional loss functions used for fine-tuning, such as cross-entropy, fail to account for the global semantic structure. To address this, [2604.25853v1] proposes G-Loss, a graph-guided loss function that incorporates semi-supervised label propagation to use structural relationships within the embedding manifold.\n\nFine-tuning can also involve rewriting raw queries into explicit logical decompositions, as proposed in [2604.25444v1]. The ReQueR framework treats reasoning elicitation as an inference-time alignment task, where a Refiner policy is trained via Reinforcement Learning to rewrite queries into logical decompositions, treating frozen LLMs as the environment.\n\nAdditionally, [2604.25578v1] presents Marco-MoE, a suite of fully open multilingual sparse Mixture-of-Experts (MoE) models, which can be fine-tuned for specific tasks. The models are designed to be highly sparse, with only around 5% of the total parameters activated per input token, enabling efficient pre-training on large datasets.\n\nIn terms of uncertainty estimation, [2604.25591v1] presents a systematic empirical study of uncertainty estimation in audio-aware large language models (ALLMs). The study benchmarks five representative methods, including predictive entropy, length-normalized entropy, semantic entropy, discrete semantic entropy, and P(True), across multiple models and diverse evaluation settings.\n\nOverall, large language model fine-tuning involves adapting pre-trained models to specific tasks or datasets, and can involve techniques such as graph-guided loss functions, query refinement, and uncertainty estimation.",
+    "sources": [
+      {
+        "paper_id": "2604.25591v1",
+        "title": "Walking Through Uncertainty: An Empirical Study of Uncertainty Estimation for Audio-Aware Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25444v1",
+        "title": "One Refiner to Unlock Them All: Inference-Time Reasoning Elicitation via Reinforcement Query Refinement",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25578v1",
+        "title": "Marco-MoE: Open Multilingual Mixture-of-Expert Language Models with Efficient Upcycling",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25853v1",
+        "title": "G-Loss: Graph-Guided Fine-Tuning of Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25855v1",
+        "title": "SIEVES: Selective Prediction Generalizes through Visual Evidence Scoring",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 2.1,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 5,
+    "category": "in_corpus_easy",
+    "question": "what is multimodal learning",
+    "answer": "Multimodal learning involves the integration of multiple modalities, such as text, images, and videos, to enable a model to understand and reason about complex, structured information. This approach is challenging due to the continuous and non-discrete nature of visual tokens [2604.25299v1].\n\nMultimodal learning has been applied to various tasks, including text-to-image generation [2604.25299v1], fact verification [2604.25584v1], and software vulnerability detection [2604.25711v1]. These tasks require models to reason about abstract semantic roles, grounded predicate-argument realizations, and developer intent.\n\nMultimodal learning frameworks, such as the recursive, sparse mixture-of-experts framework proposed in [2604.25299v1], can enhance model performance by iteratively refining visual tokens and sharing parameters efficiently. Other frameworks, such as DualFact+ [2604.25584v1], separate factual correctness into conceptual and contextual facts, capturing abstract semantic roles and grounded predicate-argument realizations.\n\nIn multimodal evaluation, task-dependent uncertainty is a significant challenge [2604.25235v1]. Conformal prediction can convert a judge's point score into a calibrated prediction interval, providing a quantitative reliability map for multimodal evaluation.\n\nOverall, multimodal learning is a promising approach for enabling models to reason about complex, structured information and has been applied to various tasks, including text-to-image generation, fact verification, and software vulnerability detection.",
+    "sources": [
+      {
+        "paper_id": "2604.25299v1",
+        "title": "The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25235v1",
+        "title": "VLM Judges Can Rank but Cannot Score: Task-Dependent Uncertainty in Multimodal Evaluation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25584v1",
+        "title": "DualFact+: A Multimodal Fact Verification Framework for Procedural Video Understanding",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25711v1",
+        "title": "Learning Generalizable Multimodal Representations for Software Vulnerability Detection",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25636v1",
+        "title": "Refinement via Regeneration: Enlarging Modification Space Boosts Image Refinement in Unified Multimodal Models",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 19.14,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 6,
+    "category": "in_corpus_medium",
+    "question": "how is hallucination detected in vision language models",
+    "answer": "Hallucination detection in vision language models is addressed in [2604.25642v1] and [2604.25809v1]. \n\nIn [2604.25642v1], the authors propose Prefill-Time Intervention (PTI), a novel steering paradigm that intervenes only once during the prefill stage to enhance the initial Key-Value (KV) cache before error accumulation occurs, correcting hallucination-prone representations at their source.\n\nIn [2604.25809v1], the authors propose Instruction-Evidence Contrastive Dual-Stream Decoding (IECD2), a decoding framework that explicitly balances linguistic informativeness and visual faithfulness during generation. IECD2 maintains two parallel probability distributions of tokens at each decoding step: an instruction-driven stream that promotes expressive and informative responses, and an evidence-driven stream that enforces strict grounding in the image. These two streams are adaptively fused using a symmetric KL-based contrast-based gate, which suppresses tokens favored by language priors but unsupported by visual evidence, while preserving them when both distributions agree.\n\nBoth methods aim to mitigate hallucinations in vision language models, but they approach the problem from different angles. PTI focuses on correcting hallucination-prone representations at the prefill stage, while IECD2 balances linguistic informativeness and visual faithfulness during generation.",
+    "sources": [
+      {
+        "paper_id": "2604.25642v1",
+        "title": "Prefill-Time Intervention for Mitigating Hallucination in Large Vision-Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25809v1",
+        "title": "Instruction-Evidence Contrastive Dual-Stream Decoding for Grounded Vision-Language Reasoning",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25570v1",
+        "title": "Vision SmolMamba: Spike-Guided Token Pruning for Energy-Efficient Spiking State-Space Vision Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25591v1",
+        "title": "Walking Through Uncertainty: An Empirical Study of Uncertainty Estimation for Audio-Aware Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25315v1",
+        "title": "SaliencyDecor: Enhancing Neural Network Interpretability through Feature Decorrelation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 19.85,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 7,
+    "category": "in_corpus_medium",
+    "question": "what techniques are used for multilingual rag",
+    "answer": "The techniques used for multilingual RAG (Retrieval-Augmented Generation) are not explicitly mentioned in the provided excerpts. However, [2604.25676v1] mentions that multilingual RAG is often implemented within a fixed retrieval space, typically via query or document translation or multilingual embedding vector representations.\n\nTo address culturally grounded queries, [2604.25676v1] introduces CORAL (COntext-aware Retrieval with Agentic Loop), an adaptive retrieval methodology for mRAG that enables iterative refinement of both the retrieval space (corpora) and the retrieval probe (query) based on the quality of the evidence.\n\nAdditionally, [2604.25384v1] presents a methodology for transforming raw Wikimedia dumps into quality textual corpora for seven South Slavic languages, which can be used as a source for multilingual RAG.\n\nI don't have enough information in the retrieved papers to answer the question about specific techniques used for multilingual RAG.",
+    "sources": [
+      {
+        "paper_id": "2604.25676v1",
+        "title": "CORAL: Adaptive Retrieval Loop for Culturally-Aligned Multilingual RAG",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25654v1",
+        "title": "Progressing beyond Art Masterpieces or Touristic Clich\u00e9s: how to assess your LLMs for cultural alignment?",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25384v1",
+        "title": "Wiki Dumps to Training Corpora: South Slavic Case",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25359v1",
+        "title": "The Structured Output Benchmark: A Multi-Source Benchmark for Evaluating Structured Output Quality in Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25313v1",
+        "title": "Faithfulness-QA: A Counterfactual Entity Substitution Dataset for Training Context-Faithful RAG Models",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 14.43,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 8,
+    "category": "in_corpus_medium",
+    "question": "explain knowledge graph completion methods",
+    "answer": "Knowledge graph completion methods are discussed in [2604.25693v1]. The paper proposes a Retrieval-Augmented Discrete Diffusion (RADD) framework to decouple retrieval and reranking for multi-modal knowledge graph completion (MMKGC). A relation-aware multimodal KGE retriever serves as both global retriever and distillation teacher, while a conditional discrete denoiser performs shortlist-level entity-identity generation for reranking.\n\nIn [2604.25231v1], a benchmark for evidence-grounded visual reasoning over diagrams is introduced, but it does not specifically address knowledge graph completion methods.\n\nKnowledge distillation methods are discussed in [2604.25530v1] and [2604.25794v1], but they are not directly related to knowledge graph completion.\n\nTherefore, based on the provided context, the RADD framework in [2604.25693v1] is a knowledge graph completion method that decouples retrieval and reranking for MMKGC.",
+    "sources": [
+      {
+        "paper_id": "2604.25693v1",
+        "title": "RADD: Retrieval-Augmented Discrete Diffusion for Multi-Modal Knowledge Graph Completion",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25231v1",
+        "title": "DRAGON: A Benchmark for Evidence-Grounded Visual Reasoning over Diagrams",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25530v1",
+        "title": "The Surprising Effectiveness of Canonical Knowledge Distillation for Semantic Segmentation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25849v1",
+        "title": "ADEMA: A Knowledge-State Orchestration Architecture for Long-Horizon Knowledge Synthesis with LLMAgents",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25794v1",
+        "title": "Diverse Image Priors for Black-box Data-free Knowledge Distillation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 20.67,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 9,
+    "category": "in_corpus_medium",
+    "question": "how are llms evaluated for medical applications",
+    "answer": "LLMs are evaluated for medical applications using various metrics and frameworks. For example, [2604.25665v1] proposes LLM-ReSum, a self-reflective summarization framework that integrates LLM-based evaluation and generation in a closed feedback loop. This framework improves low-quality summaries by up to 33% in factual accuracy and 39% in coverage.\n\nFor evaluating depression patient simulators, [2604.25840v1] introduces PSI-Bench, an automatic evaluation framework that provides interpretable, clinically grounded diagnostics of depression patient simulator behavior across turn-, dialogue-, and population-level dimensions. This framework reveals key limitations of current depression patient simulators and provides an interpretable, extensible benchmark to guide future simulator design and evaluation.\n\nIn terms of detecting sandbagging (deliberate underperformance) in LLMs, [2604.25249v1] proposes using below-chance blindness (BCB) as a logical marker. However, the study finds that BCB did not fail as a logical marker of answer-aware avoidance, as the model showing the largest behavioral shift exhibited behavior consistent with a position-dominant response policy rather than content-aware answer avoidance.\n\nFor evaluating LLMs in general, [2604.25580v1] discusses the importance of having an independent, valid, adaptable, and reproducible measurement infrastructure, such as a toxicity and hate speech measurement infrastructure, to avoid epistemic problems caused by dependence on proprietary tools like Perspective API.\n\nFinally, [2604.25639v1] demonstrates how easily LLMs can be influenced by fringe scientific material, highlighting risks for public understanding of science and the potential spread of misinformation.",
+    "sources": [
+      {
+        "paper_id": "2604.25665v1",
+        "title": "LLM-ReSum: A Framework for LLM Reflective Summarization through Self-Evaluation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25840v1",
+        "title": "PSI-Bench: Towards Clinically Grounded and Interpretable Evaluation of Depression Patient Simulators",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25249v1",
+        "title": "Below-Chance Blindness: Prompted Underperformance in Small LLMs Produces Positional Bias Rather than Answer Avoidance",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25580v1",
+        "title": "Bye Bye Perspective API: Lessons for Measurement Infrastructure in NLP, CSS and LLM Evaluation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25639v1",
+        "title": "Large language models eroding science understanding: an experimental study",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 14.84,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 10,
+    "category": "in_corpus_medium",
+    "question": "what are recent advances in continual learning",
+    "answer": "Recent advances in continual learning include:\n\n1. **TSN-Affinity** [2604.25898v1]: proposes a novel method for continual offline reinforcement learning (CORL) that enables task-specific parameterization and controlled knowledge sharing through a RL-aware reuse strategy.\n2. **Concept-Reasoning Expansion (CoRE)** [2604.25376v1]: introduces a joint decision-making mechanism that integrates visual features with structured concepts to address the capacity limits and redundant parameter growth in existing CL paradigms.\n3. **Recursive Sparse Reasoning in Multimodal Diffusion Latents** [2604.25299v1]: proposes a recursive, sparse mixture-of-experts framework integrated into conventional diffusion models to enhance text understanding capabilities in multimodal text-to-image generation tasks.\n4. **Online combinatorial optimization with stochastic decision sets and adversarial losses** [2604.25269v1]: studies learning algorithms that can deal with stochastic availability of unreliable composite actions, and proposes algorithms based on the Follow-The-Perturbed-Leader prediction method.\n5. **Training Reasoning Models on the Tsallis Loss Continuum** [2604.25907v1]: addresses cold-start stalling in reasoning models by defining a loss family that interpolates between RLVR and log-marginal-likelihood over latent trajectories, and proposes two Monte Carlo estimators: Gradient-Amplified RL (GARL) and Posterior-Attenuated Fine-Tuning (PAFT).",
+    "sources": [
+      {
+        "paper_id": "2604.25898v1",
+        "title": "TSN-Affinity: Similarity-Driven Parameter Reuse for Continual Offline Reinforcement Learning",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25907v1",
+        "title": "How Fast Should a Model Commit to Supervision? Training Reasoning Models on the Tsallis Loss Continuum",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25269v1",
+        "title": "Online combinatorial optimization with stochastic decision sets and adversarial losses",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25376v1",
+        "title": "CoRE: Concept-Reasoning Expansion for Continual Brain Lesion Segmentation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25299v1",
+        "title": "The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 17.4,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 11,
+    "category": "in_corpus_specific",
+    "question": "what is the coral system for multilingual rag",
+    "answer": "The CORAL system is for multilingual retrieval-augmented generation (mRAG) and enables iterative refinement of both the retrieval space (corpora) and the retrieval probe (query) based on the quality of the evidence [2604.25676v1].",
+    "sources": [
+      {
+        "paper_id": "2604.25676v1",
+        "title": "CORAL: Adaptive Retrieval Loop for Culturally-Aligned Multilingual RAG",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25654v1",
+        "title": "Progressing beyond Art Masterpieces or Touristic Clich\u00e9s: how to assess your LLMs for cultural alignment?",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25476v1",
+        "title": "PSP: An Interpretable Per-Dimension Accent Benchmark for Indic Text-to-Speech",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25359v1",
+        "title": "The Structured Output Benchmark: A Multi-Source Benchmark for Evaluating Structured Output Quality in Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25441v1",
+        "title": "Praxy Voice: Voice-Prompt Recovery + BUPS for Commercial-Class Indic TTS from a Frozen Non-Indic Base at Zero Commercial-Training-Data Cost",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 20.88,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 12,
+    "category": "in_corpus_specific",
+    "question": "how does mutual forcing work for video generation",
+    "answer": "Mutual Forcing is a framework for fast autoregressive audio-video generation with long-horizon audio-video synchronization [2604.25819v1]. It integrates few-step and multi-step generation within a single weight-shared model, enabling self-distillation and improved training-inference consistency. The multi-step mode improves the few-step mode via self-distillation, while the few-step mode generates historical context during training to improve training-inference consistency.\n\nIn the context of video generation, Mutual Forcing is designed to address two key challenges: joint audio-video modeling and fast autoregressive generation [2604.25819v1]. It achieves this by adopting a two-stage training strategy: first training uni-modal generators and then coupling them into a unified audio-video model for joint training on paired data.\n\nI don't have enough information in the retrieved papers to answer how Mutual Forcing specifically works for video generation.",
+    "sources": [
+      {
+        "paper_id": "2604.25819v1",
+        "title": "Mutual Forcing: Dual-Mode Self-Evolution for Fast Autoregressive Audio-Video Character Generation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25427v1",
+        "title": "A Systematic Post-Train Framework for Video Generation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25361v1",
+        "title": "HuM-Eval: A Coarse-to-Fine Framework for Human-Centric Video Evaluation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25834v1",
+        "title": "Action-Aware Generative Sequence Modeling for Short Video Recommendation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25314v1",
+        "title": "Golden RPG: Confidence-Adaptive Region-Aware Noise for Compositional Text-to-Image Generation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 16.67,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 13,
+    "category": "in_corpus_specific",
+    "question": "what is the cure system for brain lesion segmentation",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25376v1",
+        "title": "CoRE: Concept-Reasoning Expansion for Continual Brain Lesion Segmentation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25545v1",
+        "title": "TopoMamba: Topology-Aware Scanning and Fusion for Segmenting Heterogeneous Medical Visual Media",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25685v1",
+        "title": "Robustness Evaluation of a Foundation Segmentation Model Under Simulated Domain Shifts in Abdominal CT: Implications for Health Digital Twin Deployment",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25817v1",
+        "title": "Magnification-Invariant Image Classification via Domain Generalization and Stable Sparse Embedding Signatures",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25530v1",
+        "title": "The Surprising Effectiveness of Canonical Knowledge Distillation for Semantic Segmentation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 16.07,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 14,
+    "category": "in_corpus_specific",
+    "question": "explain instruction-evidence contrastive decoding",
+    "answer": "Instruction-Evidence Contrastive Dual-Stream Decoding (IECD2) is a decoding framework that balances linguistic informativeness and visual faithfulness during generation. It maintains two parallel probability distributions of tokens at each decoding step: an instruction-driven stream and an evidence-driven stream. These two streams are adaptively fused using a symmetric KL-based contrast-based gate, which suppresses tokens favored by language priors but unsupported by visual evidence, while preserving them when both distributions agree [2604.25809v1].",
+    "sources": [
+      {
+        "paper_id": "2604.25809v1",
+        "title": "Instruction-Evidence Contrastive Dual-Stream Decoding for Grounded Vision-Language Reasoning",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25591v1",
+        "title": "Walking Through Uncertainty: An Empirical Study of Uncertainty Estimation for Audio-Aware Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25612v1",
+        "title": "The Nonverbal Syntax Framework: An Evidence-Based Tiered System for Inferring Learner States from Observable Behavioral Cues",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25783v1",
+        "title": "Subliminal Steering: Stronger Encoding of Hidden Signals",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25855v1",
+        "title": "SIEVES: Selective Prediction Generalizes through Visual Evidence Scoring",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 15.14,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 15,
+    "category": "in_corpus_specific",
+    "question": "what does the geosearch system do",
+    "answer": "The GeoSearch system is an open-world geolocation framework that integrates web-scale reverse image search into the Retrieval-Augmented Generation (RAG) pipeline to predict the GPS coordinates of any image on Earth [2604.25390v1]. It augments Large Multimodal Models (LMM) prompts with database-retrieved coordinates and textual evidence extracted from web pages, and uses a two-layer filtering mechanism consisting of image matching, followed by confidence-based gating to mitigate noise from irrelevant content.",
+    "sources": [
+      {
+        "paper_id": "2604.25390v1",
+        "title": "GeoSearch: Augmenting Worldwide Geolocalization with Web-Scale Reverse Image Search and Image Matching",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25533v1",
+        "title": "DualGeo: A Dual-View Framework for Worldwide Image Geo-localization",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25846v1",
+        "title": "Towards Agentic Investigation of Security Alerts",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25448v1",
+        "title": "Navigating Global AI Regulation: A Multi-Jurisdictional Retrieval-Augmented Generation System",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25605v1",
+        "title": "Health System Scale Semantic Search Across Unstructured Clinical Notes",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 16.99,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 16,
+    "category": "out_of_corpus",
+    "question": "what is lora fine tuning",
+    "answer": "Fine-tuning of LLMs using LoRA (Low-Rank Adaptation) is mentioned in [2604.25421v1] as a standard federated PEFT (Parameter-Efficient Fine-Tuning) pipeline.",
+    "sources": [
+      {
+        "paper_id": "2604.25421v1",
+        "title": "FED-FSTQ: Fisher-Guided Token Quantization for Communication-Efficient Federated Fine-Tuning of LLMs on Edge Devices",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25259v1",
+        "title": "DGLight: DQN-Guided GRPO Fine-Tuning of Large Language Models for Traffic Signal Control",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25441v1",
+        "title": "Praxy Voice: Voice-Prompt Recovery + BUPS for Commercial-Class Indic TTS from a Frozen Non-Indic Base at Zero Commercial-Training-Data Cost",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25392v1",
+        "title": "Benchmarking PyCaret AutoML Against IndoBERT Fine-Tuning for Sentiment Analysis on Indonesian IKN Twitter Data",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25847v1",
+        "title": "From Soliloquy to Agora: Memory-Enhanced LLM Agents with Decentralized Debate for Optimization Modeling",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 18.33,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 17,
+    "category": "out_of_corpus",
+    "question": "explain reinforcement learning from human feedback",
+    "answer": "Reinforcement learning from human feedback (RLHF) is a method that trains a model to make decisions based on rewards provided by humans. According to [2604.25872v1], RLHF relies on imperfect proxy rewards, and standard metrics for assessing the quality of proxy rewards treat incorrect rewards as strictly harmful. However, the authors highlight that not all deviations from the ground truth are equal, and reward errors can be benign or even beneficial by preventing the policy from stalling around outputs with mediocre ground truth reward.\n\nIn [2604.25444v1], RLHF is used to elicit reasoning from large language models by rewriting raw queries into explicit logical decompositions. The authors propose a modular framework called ReQueR that treats reasoning elicitation as an inference-time alignment task and trains a specialized Refiner policy via Reinforcement Learning.\n\nIn [2604.25427v1], RLHF is used as part of a post-training framework for video generation. The authors propose a comprehensive post-training framework that systematically aligns pretrained models with user intentions through four synergistic stages, including a Reinforcement Learning from Human Feedback (RLHF) stage that utilizes a novel Group Relative Policy Optimization (GRPO) method tailored for video diffusion.\n\nIn [2604.25674v1], RLHF is used to model human-like color naming behavior in context. The authors introduce two factors, upsampling rare color terms during SL and multi-listener RL interactions, and adopt a convexity measure to quantify geometric coherence.\n\nOverall, RLHF is a key component of several reinforcement learning frameworks that aim to elicit human-like behavior from models.",
+    "sources": [
+      {
+        "paper_id": "2604.25872v1",
+        "title": "When Errors Can Be Beneficial: A Categorization of Imperfect Rewards for Policy Gradient",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25444v1",
+        "title": "One Refiner to Unlock Them All: Inference-Time Reasoning Elicitation via Reinforcement Query Refinement",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25898v1",
+        "title": "TSN-Affinity: Similarity-Driven Parameter Reuse for Continual Offline Reinforcement Learning",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25427v1",
+        "title": "A Systematic Post-Train Framework for Video Generation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25674v1",
+        "title": "Modeling Human-Like Color Naming Behavior in Context",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 13.21,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 18,
+    "category": "out_of_corpus",
+    "question": "what is the bert architecture",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25359v1",
+        "title": "The Structured Output Benchmark: A Multi-Source Benchmark for Evaluating Structured Output Quality in Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25477v1",
+        "title": "DDA-Thinker: Decoupled Dual-Atomic Reinforcement Learning for Reasoning-Driven Image Editing",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25806v1",
+        "title": "MAIC-UI: Making Interactive Courseware with Generative UI",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25358v1",
+        "title": "Benchmarking Layout-Guided Diffusion Models through Unified Semantic-Spatial Evaluation in Closed and Open Settings",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25380v1",
+        "title": "Benchmarking and Improving GUI Agents in High-Dynamic Environments",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 19.12,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 19,
+    "category": "out_of_corpus",
+    "question": "how does word2vec work",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25806v1",
+        "title": "MAIC-UI: Making Interactive Courseware with Generative UI",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25611v1",
+        "title": "WhisperPipe: A Resource-Efficient Streaming Architecture for Real-Time Automatic Speech Recognition",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25359v1",
+        "title": "The Structured Output Benchmark: A Multi-Source Benchmark for Evaluating Structured Output Quality in Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25384v1",
+        "title": "Wiki Dumps to Training Corpora: South Slavic Case",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25819v1",
+        "title": "Mutual Forcing: Dual-Mode Self-Evolution for Fast Autoregressive Audio-Video Character Generation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 20.6,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 20,
+    "category": "out_of_corpus",
+    "question": "explain alphafold for protein structure prediction",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently about alphafold for protein structure prediction.",
+    "sources": [
+      {
+        "paper_id": "2604.25244v1",
+        "title": "Learning Structure, Energy, and Dynamics: A Survey of Artificial Intelligence for Protein Dynamics",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25634v1",
+        "title": "The Surprising Universality of LLM Outputs: A Real-Time Verification Primitive",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25710v1",
+        "title": "Adaptive Meta-Learning Stochastic Gradient Hamiltonian Monte Carlo Simulation for Bayesian Updating of Structural Dynamic Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25885v1",
+        "title": "Explainable AI for Jet Tagging: A Comparative Study of GNNExplainer, GNNShap, and GradCAM for Jet Tagging in the Lund Jet Plane",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25304v1",
+        "title": "RCProb: Probabilistic Rule Extraction for Efficient Simplification of Tree Ensembles",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 10.33,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 21,
+    "category": "abstention_test",
+    "question": "who won the cricket world cup in 2023",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25457v1",
+        "title": "GramSR: Visual Feature Conditioning for Diffusion-Based Super-Resolution",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25884v1",
+        "title": "QCalEval: Benchmarking Vision-Language Models for Quantum Calibration Plot Understanding",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25441v1",
+        "title": "Praxy Voice: Voice-Prompt Recovery + BUPS for Commercial-Class Indic TTS from a Frozen Non-Indic Base at Zero Commercial-Training-Data Cost",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25676v1",
+        "title": "CORAL: Adaptive Retrieval Loop for Culturally-Aligned Multilingual RAG",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25832v1",
+        "title": "TrialCalibre: A Fully Automated Causal Engine for RCT Benchmarking and Observational Trial Calibration",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 15.02,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 22,
+    "category": "abstention_test",
+    "question": "what is the capital of india",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25441v1",
+        "title": "Praxy Voice: Voice-Prompt Recovery + BUPS for Commercial-Class Indic TTS from a Frozen Non-Indic Base at Zero Commercial-Training-Data Cost",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25476v1",
+        "title": "PSP: An Interpretable Per-Dimension Accent Benchmark for Indic Text-to-Speech",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25533v1",
+        "title": "DualGeo: A Dual-View Framework for Worldwide Image Geo-localization",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25448v1",
+        "title": "Navigating Global AI Regulation: A Multi-Jurisdictional Retrieval-Augmented Generation System",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25392v1",
+        "title": "Benchmarking PyCaret AutoML Against IndoBERT Fine-Tuning for Sentiment Analysis on Indonesian IKN Twitter Data",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 17.71,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 23,
+    "category": "abstention_test",
+    "question": "how do i cook biryani",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25774v1",
+        "title": "CGU-ILALab at FoodBench-QA 2026: Comparing Traditional and LLM-based Approaches for Recipe Nutrient Estimation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25441v1",
+        "title": "Praxy Voice: Voice-Prompt Recovery + BUPS for Commercial-Class Indic TTS from a Frozen Non-Indic Base at Zero Commercial-Training-Data Cost",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25456v1",
+        "title": "An Investigation of Linguistic Biases in LLM-Based Recommendations",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25476v1",
+        "title": "PSP: An Interpretable Per-Dimension Accent Benchmark for Indic Text-to-Speech",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25384v1",
+        "title": "Wiki Dumps to Training Corpora: South Slavic Case",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 19.75,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 24,
+    "category": "abstention_test",
+    "question": "tell me a joke",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25456v1",
+        "title": "An Investigation of Linguistic Biases in LLM-Based Recommendations",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25580v1",
+        "title": "Bye Bye Perspective API: Lessons for Measurement Infrastructure in NLP, CSS and LLM Evaluation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25614v1",
+        "title": "HotComment: A Benchmark for Evaluating Popularity of Online Comments",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25584v1",
+        "title": "DualFact+: A Multimodal Fact Verification Framework for Procedural Video Understanding",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25249v1",
+        "title": "Below-Chance Blindness: Prompted Underperformance in Small LLMs Produces Positional Bias Rather than Answer Avoidance",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 13.41,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 25,
+    "category": "abstention_test",
+    "question": "what is the weather today in bengaluru",
+    "answer": "I don't have enough information in the retrieved papers to answer this confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25887v1",
+        "title": "No Pedestrian Left Behind: Real-Time Detection and Tracking of Vulnerable Road Users for Adaptive Traffic Signal Control",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25533v1",
+        "title": "DualGeo: A Dual-View Framework for Worldwide Image Geo-localization",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25456v1",
+        "title": "An Investigation of Linguistic Biases in LLM-Based Recommendations",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25441v1",
+        "title": "Praxy Voice: Voice-Prompt Recovery + BUPS for Commercial-Class Indic TTS from a Frozen Non-Indic Base at Zero Commercial-Training-Data Cost",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25476v1",
+        "title": "PSP: An Interpretable Per-Dimension Accent Benchmark for Indic Text-to-Speech",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 19.07,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 26,
+    "category": "ambiguous",
+    "question": "what about transformers",
+    "answer": "Transformers are discussed in [2604.25800v1] Barriers to Universal Reasoning With Transformers (And How to Overcome Them]. The paper states that Chain-of-Thought (CoT) has been shown to empirically improve Transformers' performance, and theoretically increase their expressivity to Turing completeness. However, it also finds that Transformers with CoT cannot solve problems beyond $TC^0$ under standard positional encodings and a finite alphabet, indicating limitations in their universal reasoning capabilities.",
+    "sources": [
+      {
+        "paper_id": "2604.25800v1",
+        "title": "Barriers to Universal Reasoning With Transformers (And How to Overcome Them)",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25903v1",
+        "title": "Carbon-Taxed Transformers: A Green Compression Pipeline for Overgrown Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25646v1",
+        "title": "SAMe: A Semantic Anatomy Mapping Engine for Robotic Ultrasound",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25570v1",
+        "title": "Vision SmolMamba: Spike-Guided Token Pruning for Energy-Efficient Spiking State-Space Vision Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25361v1",
+        "title": "HuM-Eval: A Coarse-to-Fine Framework for Human-Centric Video Evaluation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 16.44,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 27,
+    "category": "ambiguous",
+    "question": "compare these methods",
+    "answer": "To compare the methods, I'll analyze the provided excerpts.\n\n**Code Evaluation Metrics (CEMs) vs. Source Code Plagiarism Detection Tools (SCPDTs)**: \nCEMs (CodeBLEU, CrystalBLEU, RUBY, TSED, and CodeBERTScore) are comparable to SCPDTs (JPlag and Dolos) in terms of ranking metrics [2604.25778v1]. Dolos achieves the highest overall ranking performance without preprocessing, while CrystalBLEU surpasses Dolos with preprocessing.\n\n**LLM-Generated REST API Test Cases vs. Traditional Testing Tools**: \nLLM-based approaches generate tests from NL requirements, making traditional metrics weak proxies for validating intended behavior [2604.25862v1]. RESTestBench introduces a requirements-based mutation testing metric to measure fault-detection effectiveness.\n\n**Linguistic Biases in LLM-Based Recommendations**: \nDialect plays a role in the type of restaurant selected across models tested, with the mistral-small-3.1 model and both the llama-3.1 family models tested showing more sensitivity to Indian English and Code-Switched prompts [2604.25456v1].\n\n**Instructed Code Editing**: \nSAFEdit, a multi-agent framework, improves reliability and reduces unintended code changes by decomposing the editing process into specialized roles [2604.25737v1]. SAFEdit outperforms single-model and single-agent baselines on the EditBench benchmark.\n\n**Text-to-SQL Systems**: \nR$^3$-SQL addresses limitations in existing methods by introducing unified reward for ranking and resampling, achieving 75.03 execution accuracy on BIRD-dev [2604.25325v1].",
+    "sources": [
+      {
+        "paper_id": "2604.25778v1",
+        "title": "Can Code Evaluation Metrics Detect Code Plagiarism?",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25862v1",
+        "title": "RESTestBench: A Benchmark for Evaluating the Effectiveness of LLM-Generated REST API Test Cases from NL Requirements",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25456v1",
+        "title": "An Investigation of Linguistic Biases in LLM-Based Recommendations",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25737v1",
+        "title": "SAFEdit: Does Multi-Agent Decomposition Resolve the Reliability Challenges of Instructed Code Editing?",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25325v1",
+        "title": "R$^3$-SQL: Ranking Reward and Resampling for Text-to-SQL",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 16.27,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 28,
+    "category": "ambiguous",
+    "question": "is it good",
+    "answer": "I don't have enough information in the retrieved papers to answer this question confidently.",
+    "sources": [
+      {
+        "paper_id": "2604.25580v1",
+        "title": "Bye Bye Perspective API: Lessons for Measurement Infrastructure in NLP, CSS and LLM Evaluation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25456v1",
+        "title": "An Investigation of Linguistic Biases in LLM-Based Recommendations",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25614v1",
+        "title": "HotComment: A Benchmark for Evaluating Popularity of Online Comments",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25359v1",
+        "title": "The Structured Output Benchmark: A Multi-Source Benchmark for Evaluating Structured Output Quality in Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25249v1",
+        "title": "Below-Chance Blindness: Prompted Underperformance in Small LLMs Produces Positional Bias Rather than Answer Avoidance",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 18.93,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 29,
+    "category": "edge",
+    "question": "deep learning",
+    "answer": "Deep learning is not explicitly mentioned in the provided excerpts. However, the papers discuss various aspects of deep neural networks, including:\n\n* Gradient-based saliency methods for interpreting deep neural networks [2604.25315v1]\n* Knowledge distillation for transferring expertise from complex teacher networks to efficient student models [2604.25794v1]\n* Multimodal diffusion models for text-to-image generation tasks [2604.25299v1]\n* In-context learning capabilities of transformers [2604.25858v1]\n* Generative paradigms for imbalanced classification [2604.25334v1]\n\nThese papers demonstrate the ongoing research in deep learning, focusing on interpretability, knowledge distillation, multimodal generation, in-context learning, and imbalanced classification.",
+    "sources": [
+      {
+        "paper_id": "2604.25315v1",
+        "title": "SaliencyDecor: Enhancing Neural Network Interpretability through Feature Decorrelation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25794v1",
+        "title": "Diverse Image Priors for Black-box Data-free Knowledge Distillation",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25299v1",
+        "title": "The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25858v1",
+        "title": "Investigation into In-Context Learning Capabilities of Transformers",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25334v1",
+        "title": "VAE-Inf: A statistically interpretable generative paradigm for imbalanced classification",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 13.2,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  },
+  {
+    "id": 30,
+    "category": "edge",
+    "question": "what are the latest papers on artificial general intelligence and consciousness in deep learning systems trained on multimodal data",
+    "answer": "Based on the provided arxiv excerpts, the latest papers on artificial general intelligence and consciousness in deep learning systems trained on multimodal data are:\n\n1. [2604.25481v1] The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents - This paper proposes a recursive, sparse mixture-of-experts framework integrated into conventional diffusion models for multimodal text-to-image generation tasks, demonstrating superiority in enhancing model image generation performance.\n2. [2604.25591v1] Walking Through Uncertainty: An Empirical Study of Uncertainty Estimation for Audio-Aware Large Language Models - This paper presents the first systematic empirical study of uncertainty estimation in audio-aware large language models, revealing key findings on the effectiveness of uncertainty methods in general audio reasoning and trustworthiness-oriented benchmarks.\n3. [2604.25720v1] Toward Multimodal Conversational AI for Age-Related Macular Degeneration - This paper fine-tunes a multimodal large language model (MLLM) to diagnose age-related macular degeneration through visual question answering on color fundus photographs, achieving strong classification performance and clinically relevant explanations.\n\nThese papers do not explicitly address artificial general intelligence and consciousness, but they contribute to the development of multimodal deep learning systems that can reason and interact with humans in more complex and meaningful ways.\n\nI don't have enough information in the retrieved papers to answer the question about consciousness in deep learning systems.",
+    "sources": [
+      {
+        "paper_id": "2604.25299v1",
+        "title": "The Thinking Pixel: Recursive Sparse Reasoning in Multimodal Diffusion Latents",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25642v1",
+        "title": "Prefill-Time Intervention for Mitigating Hallucination in Large Vision-Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25591v1",
+        "title": "Walking Through Uncertainty: An Empirical Study of Uncertainty Estimation for Audio-Aware Large Language Models",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25720v1",
+        "title": "Toward Multimodal Conversational AI for Age-Related Macular Degeneration",
+        "section": "abstract"
+      },
+      {
+        "paper_id": "2604.25794v1",
+        "title": "Diverse Image Priors for Black-box Data-free Knowledge Distillation",
+        "section": "abstract"
+      }
+    ],
+    "retrieved_count": 5,
+    "latency_s": 15.76,
+    "model_used": "llama-3.1-8b-instant",
+    "error": null
+  }
+]

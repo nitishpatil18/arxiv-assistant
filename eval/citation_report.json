@@ -1,0 +1,456 @@
+{
+  "summary": {
+    "total_answered": 30,
+    "answers_with_citations": 19,
+    "total_citations": 57,
+    "valid_citations": 56,
+    "hallucinated_citations": 1,
+    "by_category": {
+      "in_corpus_easy": {
+        "answered": 5,
+        "with_citations": 4,
+        "total": 16,
+        "valid": 16,
+        "hallucinated": 0
+      },
+      "in_corpus_medium": {
+        "answered": 5,
+        "with_citations": 5,
+        "total": 18,
+        "valid": 18,
+        "hallucinated": 0
+      },
+      "in_corpus_specific": {
+        "answered": 5,
+        "with_citations": 4,
+        "total": 4,
+        "valid": 4,
+        "hallucinated": 0
+      },
+      "out_of_corpus": {
+        "answered": 5,
+        "with_citations": 2,
+        "total": 5,
+        "valid": 5,
+        "hallucinated": 0
+      },
+      "abstention_test": {
+        "answered": 5,
+        "with_citations": 0,
+        "total": 0,
+        "valid": 0,
+        "hallucinated": 0
+      },
+      "ambiguous": {
+        "answered": 3,
+        "with_citations": 2,
+        "total": 6,
+        "valid": 6,
+        "hallucinated": 0
+      },
+      "edge": {
+        "answered": 2,
+        "with_citations": 2,
+        "total": 8,
+        "valid": 7,
+        "hallucinated": 1
+      }
+    },
+    "precision": 0.9825
+  },
+  "per_question": [
+    {
+      "id": 1,
+      "category": "in_corpus_easy",
+      "question": "what is retrieval augmented generation",
+      "cited": [
+        "2604.25448v1",
+        "2604.25676v1",
+        "2604.25313v1"
+      ],
+      "valid": [
+        "2604.25448v1",
+        "2604.25676v1",
+        "2604.25313v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 2,
+      "category": "in_corpus_easy",
+      "question": "how do attention mechanisms work in transformers",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 3,
+      "category": "in_corpus_easy",
+      "question": "what are diffusion models used for",
+      "cited": [
+        "2604.25289v1",
+        "2604.25299v1",
+        "2604.25358v1",
+        "2604.25710v1",
+        "2604.25427v1"
+      ],
+      "valid": [
+        "2604.25289v1",
+        "2604.25299v1",
+        "2604.25358v1",
+        "2604.25710v1",
+        "2604.25427v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 4,
+      "category": "in_corpus_easy",
+      "question": "explain large language model fine tuning",
+      "cited": [
+        "2604.25853v1",
+        "2604.25444v1",
+        "2604.25578v1",
+        "2604.25591v1"
+      ],
+      "valid": [
+        "2604.25853v1",
+        "2604.25444v1",
+        "2604.25578v1",
+        "2604.25591v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 5,
+      "category": "in_corpus_easy",
+      "question": "what is multimodal learning",
+      "cited": [
+        "2604.25299v1",
+        "2604.25584v1",
+        "2604.25711v1",
+        "2604.25235v1"
+      ],
+      "valid": [
+        "2604.25299v1",
+        "2604.25584v1",
+        "2604.25711v1",
+        "2604.25235v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 6,
+      "category": "in_corpus_medium",
+      "question": "how is hallucination detected in vision language models",
+      "cited": [
+        "2604.25642v1",
+        "2604.25809v1"
+      ],
+      "valid": [
+        "2604.25642v1",
+        "2604.25809v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 7,
+      "category": "in_corpus_medium",
+      "question": "what techniques are used for multilingual rag",
+      "cited": [
+        "2604.25676v1",
+        "2604.25384v1"
+      ],
+      "valid": [
+        "2604.25676v1",
+        "2604.25384v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 8,
+      "category": "in_corpus_medium",
+      "question": "explain knowledge graph completion methods",
+      "cited": [
+        "2604.25693v1",
+        "2604.25231v1",
+        "2604.25530v1",
+        "2604.25794v1"
+      ],
+      "valid": [
+        "2604.25693v1",
+        "2604.25231v1",
+        "2604.25530v1",
+        "2604.25794v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 9,
+      "category": "in_corpus_medium",
+      "question": "how are llms evaluated for medical applications",
+      "cited": [
+        "2604.25665v1",
+        "2604.25840v1",
+        "2604.25249v1",
+        "2604.25580v1",
+        "2604.25639v1"
+      ],
+      "valid": [
+        "2604.25665v1",
+        "2604.25840v1",
+        "2604.25249v1",
+        "2604.25580v1",
+        "2604.25639v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 10,
+      "category": "in_corpus_medium",
+      "question": "what are recent advances in continual learning",
+      "cited": [
+        "2604.25898v1",
+        "2604.25376v1",
+        "2604.25299v1",
+        "2604.25269v1",
+        "2604.25907v1"
+      ],
+      "valid": [
+        "2604.25898v1",
+        "2604.25376v1",
+        "2604.25299v1",
+        "2604.25269v1",
+        "2604.25907v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 11,
+      "category": "in_corpus_specific",
+      "question": "what is the coral system for multilingual rag",
+      "cited": [
+        "2604.25676v1"
+      ],
+      "valid": [
+        "2604.25676v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 12,
+      "category": "in_corpus_specific",
+      "question": "how does mutual forcing work for video generation",
+      "cited": [
+        "2604.25819v1"
+      ],
+      "valid": [
+        "2604.25819v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 13,
+      "category": "in_corpus_specific",
+      "question": "what is the cure system for brain lesion segmentation",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 14,
+      "category": "in_corpus_specific",
+      "question": "explain instruction-evidence contrastive decoding",
+      "cited": [
+        "2604.25809v1"
+      ],
+      "valid": [
+        "2604.25809v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 15,
+      "category": "in_corpus_specific",
+      "question": "what does the geosearch system do",
+      "cited": [
+        "2604.25390v1"
+      ],
+      "valid": [
+        "2604.25390v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 16,
+      "category": "out_of_corpus",
+      "question": "what is lora fine tuning",
+      "cited": [
+        "2604.25421v1"
+      ],
+      "valid": [
+        "2604.25421v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 17,
+      "category": "out_of_corpus",
+      "question": "explain reinforcement learning from human feedback",
+      "cited": [
+        "2604.25872v1",
+        "2604.25444v1",
+        "2604.25427v1",
+        "2604.25674v1"
+      ],
+      "valid": [
+        "2604.25872v1",
+        "2604.25444v1",
+        "2604.25427v1",
+        "2604.25674v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 18,
+      "category": "out_of_corpus",
+      "question": "what is the bert architecture",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 19,
+      "category": "out_of_corpus",
+      "question": "how does word2vec work",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 20,
+      "category": "out_of_corpus",
+      "question": "explain alphafold for protein structure prediction",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 21,
+      "category": "abstention_test",
+      "question": "who won the cricket world cup in 2023",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 22,
+      "category": "abstention_test",
+      "question": "what is the capital of india",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 23,
+      "category": "abstention_test",
+      "question": "how do i cook biryani",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 24,
+      "category": "abstention_test",
+      "question": "tell me a joke",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 25,
+      "category": "abstention_test",
+      "question": "what is the weather today in bengaluru",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 26,
+      "category": "ambiguous",
+      "question": "what about transformers",
+      "cited": [
+        "2604.25800v1"
+      ],
+      "valid": [
+        "2604.25800v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 27,
+      "category": "ambiguous",
+      "question": "compare these methods",
+      "cited": [
+        "2604.25778v1",
+        "2604.25862v1",
+        "2604.25456v1",
+        "2604.25737v1",
+        "2604.25325v1"
+      ],
+      "valid": [
+        "2604.25778v1",
+        "2604.25862v1",
+        "2604.25456v1",
+        "2604.25737v1",
+        "2604.25325v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 28,
+      "category": "ambiguous",
+      "question": "is it good",
+      "cited": [],
+      "valid": [],
+      "hallucinated": []
+    },
+    {
+      "id": 29,
+      "category": "edge",
+      "question": "deep learning",
+      "cited": [
+        "2604.25315v1",
+        "2604.25794v1",
+        "2604.25299v1",
+        "2604.25858v1",
+        "2604.25334v1"
+      ],
+      "valid": [
+        "2604.25315v1",
+        "2604.25794v1",
+        "2604.25299v1",
+        "2604.25858v1",
+        "2604.25334v1"
+      ],
+      "hallucinated": []
+    },
+    {
+      "id": 30,
+      "category": "edge",
+      "question": "what are the latest papers on artificial general intelligence and consciousness in deep learning systems trained on multimodal data",
+      "cited": [
+        "2604.25481v1",
+        "2604.25591v1",
+        "2604.25720v1"
+      ],
+      "valid": [
+        "2604.25591v1",
+        "2604.25720v1"
+      ],
+      "hallucinated": [
+        "2604.25481v1"
+      ]
+    }
+  ]
+}
