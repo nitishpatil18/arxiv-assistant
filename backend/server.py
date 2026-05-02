@@ -56,6 +56,7 @@ print("ready.\n")
 class AskRequest(BaseModel):
     query: str = Field(..., min_length=3, max_length=500)
     top_k: int = Field(default=TOP_K, ge=1, le=15)
+    model: str | None = Field(default=None, description="override default groq model")
 
 
 class Source(BaseModel):
@@ -102,5 +103,11 @@ def ask(req: AskRequest):
             sources=result["sources"],
             retrieved_count=len(retrieved),
         )
-    except RuntimeError as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception as e:
+        # surface real errors with proper status codes
+        msg = str(e)
+        if "rate_limit" in msg.lower() or "429" in msg:
+            raise HTTPException(status_code=429, detail=f"upstream rate limit: {msg}")
+        raise HTTPException(status_code=500, detail=msg)
