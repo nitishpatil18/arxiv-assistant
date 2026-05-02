@@ -16,8 +16,11 @@ app = FastAPI(title="arxiv assistant", version="0.1")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten for production
-    allow_methods=["*"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://arxiv-assistant-ashen.vercel.app",
+    ],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -67,6 +70,19 @@ class AskResponse(BaseModel):
     sources: list[Source]
     retrieved_count: int
 
+@app.get("/")
+def root():
+    return {
+        "name": "arxiv ml paper assistant",
+        "description": "rag system over recent arxiv ml/cs papers",
+        "endpoints": {
+            "GET /health": "service status",
+            "POST /ask": "ask a question, get cited answer",
+            "GET /docs": "interactive api docs",
+        },
+        "frontend": "https://arxiv-assistant-ashen.vercel.app/",
+        "github": "https://github.com/nitishpatil18/arxiv-assistant",
+    }
 
 @app.get("/health")
 def health():
