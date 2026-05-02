@@ -1,6 +1,7 @@
 """
 llm.py
 build the rag prompt, call groq, return cited answer.
+supports per-request model override (useful for evaluation runs).
 """
 from groq import Groq
 
@@ -33,12 +34,17 @@ def build_context(retrieved: list[dict]) -> str:
     return "\n---\n".join(blocks)
 
 
-def answer(query: str, retrieved: list[dict]) -> dict:
-    """call groq with retrieved context. return answer + sources used."""
+def answer(query: str, retrieved: list[dict], model: str | None = None) -> dict:
+    """
+    call groq with retrieved context. return answer + sources used.
+    model: optional override (e.g. 'llama-3.1-8b-instant'). falls back to GROQ_MODEL.
+    """
     if not GROQ_API_KEY:
         raise RuntimeError(
             "GROQ_API_KEY missing. add it to .env in project root."
         )
+
+    chosen_model = model or GROQ_MODEL
 
     context = build_context(retrieved)
     user_msg = f"""Question: {query}
@@ -50,7 +56,7 @@ Answer the question using only the context above. Cite paper ids inline like [26
 
     client = Groq(api_key=GROQ_API_KEY)
     resp = client.chat.completions.create(
-        model=GROQ_MODEL,
+        model=chosen_model,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_msg},
@@ -61,7 +67,7 @@ Answer the question using only the context above. Cite paper ids inline like [26
 
     return {
         "answer": resp.choices[0].message.content,
-        "model": GROQ_MODEL,
+        "model": chosen_model,
         "sources": [
             {"paper_id": r["paper_id"], "title": r["title"], "section": r["section"]}
             for r in retrieved
