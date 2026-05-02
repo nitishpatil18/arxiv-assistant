@@ -14,6 +14,8 @@ env/
 # data (large, regenerate locally)
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/metadata/
+data/raw/pdfs/
 data/chroma/
 *.gguf
 *.bin

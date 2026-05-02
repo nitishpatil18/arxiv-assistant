@@ -22,7 +22,30 @@ app.add_middleware(
 )
 
 # load retriever once at startup (embedding model is heavy)
-print("starting up: loading retriever...")
+# auto-ingest on first boot if collection is empty (for cloud deploy)
+print("starting up: checking collection...")
+import chromadb
+try:
+    from backend.config import CHROMA_DIR, COLLECTION_NAME
+except ImportError:
+    from config import CHROMA_DIR, COLLECTION_NAME
+
+_check_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+try:
+    _coll = _check_client.get_collection(name=COLLECTION_NAME)
+    _count = _coll.count()
+except Exception:
+    _count = 0
+
+if _count == 0:
+    print("collection empty. running ingest_abstracts on first boot...")
+    try:
+        from backend.ingest_abstracts import main as ingest_main
+    except ImportError:
+        from ingest_abstracts import main as ingest_main
+    ingest_main()
+
+print("loading retriever...")
 retriever = Retriever()
 print("ready.\n")
 
