@@ -30,4 +30,4 @@ data/chroma/
 # node (week 2)
 node_modules/
 dist/
-build/
+build/!frontend/.env.production
