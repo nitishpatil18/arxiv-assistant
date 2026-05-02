@@ -31,3 +31,8 @@ data/chroma/
 node_modules/
 dist/
 build/!frontend/.env.production
+
+# deployment artifacts (managed in separate hf-space repo)
+hf-space/
+space/
+Dockerfile
