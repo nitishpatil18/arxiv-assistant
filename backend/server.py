@@ -96,7 +96,7 @@ def ask(req: AskRequest):
         retrieved = retriever.retrieve(req.query, top_k=req.top_k)
         if not retrieved:
             raise HTTPException(status_code=404, detail="no results retrieved")
-        result = answer(req.query, retrieved)
+        result = answer(req.query, retrieved, model=req.model)
         return AskResponse(
             answer=result["answer"],
             model=result["model"],
