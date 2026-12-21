@@ -18,9 +18,8 @@ def parse_int(s):
         return None
 
 
-def main():
-    rows = list(csv.DictReader(open(CSV_FILE)))
-
+def tally(rows):
+    """count ratings in the csv rows. returns the numbers the report is built from."""
     qualities = []
     by_cat = defaultdict(list)
     abst_total = 0
@@ -45,6 +44,21 @@ def main():
             useful_total += 1
             if useful == "y":
                 useful_yes += 1
+
+    return {
+        "qualities": qualities, "by_cat": by_cat,
+        "abst_total": abst_total, "abst_correct": abst_correct,
+        "useful_total": useful_total, "useful_yes": useful_yes,
+    }
+
+
+def main():
+    with open(CSV_FILE, newline="") as f:
+        rows = list(csv.DictReader(f))
+    t = tally(rows)
+    qualities, by_cat = t["qualities"], t["by_cat"]
+    abst_total, abst_correct = t["abst_total"], t["abst_correct"]
+    useful_total, useful_yes = t["useful_total"], t["useful_yes"]
 
     lines = []
     lines.append("=" * 60)

@@ -15,9 +15,13 @@ REPORT_FILE = Path(__file__).parent / "citation_report.json"
 CITATION_RE = re.compile(r"\[(\d{4}\.\d+v\d+)\]")
 
 
-def main():
-    results = json.loads(RESULTS_FILE.read_text())
+def analyze(results):
+    """citation stats over a list of eval results. returns (summary, per_question).
 
+    newer api versions strip invented ids from the answer text and list them in
+    "invalid_citations". those still count as hallucinated here, so the metric
+    measures the model and not the filter.
+    """
     summary = {
         "total_answered": 0,
         "answers_with_citations": 0,
@@ -42,6 +46,11 @@ def main():
 
         valid = [c for c in unique_cited if c in retrieved_ids]
         hallucinated = [c for c in unique_cited if c not in retrieved_ids]
+        stripped = [c for c in r.get("invalid_citations", []) if c not in unique_cited]
+        hallucinated += stripped
+        if stripped:
+            summary["answers_with_citations"] += 0 if unique_cited else 1
+        unique_cited = unique_cited + stripped
 
         summary["total_citations"] += len(unique_cited)
         summary["valid_citations"] += len(valid)
@@ -73,7 +82,12 @@ def main():
         if summary["total_citations"] else 1.0
     )
     summary["precision"] = round(precision, 4)
+    return summary, per_question
 
+
+def main():
+    results = json.loads(RESULTS_FILE.read_text())
+    summary, per_question = analyze(results)
     report = {"summary": summary, "per_question": per_question}
     REPORT_FILE.write_text(json.dumps(report, indent=2))
 

@@ -4,11 +4,6 @@ lightweight ingestion: only abstracts (no pdfs needed).
 designed to run once on server boot if chromadb is empty.
 """
 import json
-import sys
-
-import chromadb
-from sentence_transformers import SentenceTransformer
-from tqdm import tqdm
 
 try:
     from backend.config import (
@@ -20,11 +15,32 @@ except ImportError:
     )
 
 
+def build_records(papers: list[dict]) -> tuple[list[str], list[dict], list[str]]:
+    """one chunk per paper that has a title and an abstract: (texts, metadatas, ids)."""
+    chunks, metas, ids = [], [], []
+    for p in papers:
+        if not p.get("abstract") or not p.get("title"):
+            continue
+        chunks.append(f"Title: {p['title']}\nAbstract: {p['abstract']}")
+        metas.append({
+            "paper_id": p["id"],
+            "title": p["title"],
+            "section": "abstract",
+            "category": p.get("primary_category", ""),
+        })
+        ids.append(f"{p['id']}_abstract")
+    return chunks, metas, ids
+
+
 def main():
+    # imported here so build_records can be used and tested without torch
+    import chromadb
+    from sentence_transformers import SentenceTransformer
+    from tqdm import tqdm
+
     meta_file = META_DIR / "papers.json"
     if not meta_file.exists():
-        print(f"no metadata file at {meta_file}")
-        sys.exit(1)
+        raise FileNotFoundError(f"no metadata file at {meta_file}")
 
     papers = json.loads(meta_file.read_text())
     print(f"papers loaded: {len(papers)}")
@@ -40,19 +56,7 @@ def main():
         pass
     collection = client.create_collection(name=COLLECTION_NAME)
 
-    chunks, metas, ids = [], [], []
-    for p in papers:
-        if not p.get("abstract") or not p.get("title"):
-            continue
-        text = f"Title: {p['title']}\nAbstract: {p['abstract']}"
-        chunks.append(text)
-        metas.append({
-            "paper_id": p["id"],
-            "title": p["title"],
-            "section": "abstract",
-            "category": p.get("primary_category", ""),
-        })
-        ids.append(f"{p['id']}_abstract")
+    chunks, metas, ids = build_records(papers)
 
     print(f"embedding {len(chunks)} abstracts...")
     embs = model.encode(chunks, show_progress_bar=True, batch_size=32, convert_to_numpy=True).tolist()

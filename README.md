@@ -9,9 +9,10 @@ a rag system over arxiv papers. ask questions in plain english, get cited answer
 
 ## what it does
 
-- semantic search across 167 recent arxiv papers in cs.LG, cs.CL, cs.CV, cs.AI
+- semantic search across 167 recent arxiv papers fetched from the cs.LG, cs.CL, cs.CV and cs.AI listings (126 have one of those as primary category, the rest are cross-listed)
 - llm-backed q&a with inline citations linking to the actual paper on arxiv.org
-- abstains rather than hallucinates when retrieved context is insufficient
+- is prompted to say so when the retrieved papers do not contain the answer (it does not always manage this, see evaluation)
+- checks every cited paper id against the retrieved papers on the server and removes ids that were not retrieved
 - expandable source list under every answer
 
 ## architecture
@@ -29,30 +30,38 @@ groq api (llama 3.3 70b)
 ## tech stack
 
 backend: fastapi, chromadb, sentence-transformers, pymupdf, groq sdk
-frontend: react 18, vite, plain css
+frontend: react 19, vite, plain css
 deployment: huggingface spaces (api), vercel (ui)
 data: arxiv official api, 200 papers fetched, 167 valid abstracts indexed
 
 ## key design decisions
 
-**word-based chunking with overlap (size 400, overlap 50)**
-sentence-based chunking lost cross-paragraph context for long technical claims. fixed-word with overlap preserves it without needing a tokenizer per language.
-
 **abstract-only indexing for production**
-full-pdf indexing produced 4772 chunks but added noise and inflated memory usage past free-tier limits. abstracts alone (167 chunks) gave comparable retrieval quality with 30x less memory and faster startup.
+production indexes one chunk per paper: the title plus the abstract (167 chunks). full-pdf indexing (`backend/ingest.py`) produced 4772 chunks, 28x more, and used more memory than the free tier allowed. retrieval quality of the two was not compared systematically, so "abstracts are enough" is an assumption, not a measurement.
 
-**forced citation format**
-prompt instructs the llm to cite paper ids inline as `[2604.25481v1]`. the frontend regex parses these into clickable links to arxiv.org. evaluated at 98.25% citation precision (56/57 valid, 1 hallucinated across 30 questions).
+**word-based chunking with overlap (size 400, overlap 50)**
+only the full-pdf path uses this. in early tests sentence-based chunking seemed to lose context across paragraphs, so it uses fixed word windows with overlap. this was an observation during development, not a benchmark.
+
+**forced citation format, checked on the server**
+prompt instructs the llm to cite paper ids inline as `[2604.25481v1]`. the frontend regex parses these into clickable links to arxiv.org. the llm sometimes invents an id (1 of 57 citations in the evaluation), so the server compares every cited id with the papers it retrieved, removes the ones that do not match and lists them in `invalid_citations`. the evaluation below was run before this check existed.
 
 **lightweight first-boot ingestion**
 huggingface spaces has ephemeral disk. server checks if chromadb is empty on boot and re-ingests from a 324kb metadata json if so. takes ~2 min on cpu, no manual setup.
 
 **model override for evaluation runs**
-production uses llama-3.3-70b-versatile. eval scripts can switch to llama-3.1-8b-instant via the `model` field on `/ask` (5x daily quota for batch experiments without burning production quota).
+production uses llama-3.3-70b-versatile. eval scripts can switch to llama-3.1-8b-instant via the `model` field on `/ask`, which has a higher daily limit on groq's free tier, so batch runs do not use up the production quota. only those two models are accepted, because the groq key is shared by everyone who calls the api.
+
+**abuse limits**
+`/ask` allows 20 requests per minute per client (`RATE_LIMIT_PER_MIN`, 0 turns it off). the limiter is in memory and trusts the `x-forwarded-for` header, so it limits normal traffic and protects the shared quota but would not stop a determined attacker.
 
 ## evaluation
 
-ran 30 questions across 7 categories on the deployed system. mix of in-corpus questions, out-of-corpus knowledge probes, intentional abstention tests (cooking, weather, jokes), ambiguous prompts, and edge cases.
+ran 30 questions across 7 categories against the deployed api. mix of in-corpus questions, out-of-corpus knowledge probes, intentional abstention tests (cooking, weather, jokes), ambiguous prompts, and edge cases.
+
+two things to know before reading the numbers:
+
+- **the evaluation used llama-3.1-8b-instant**, through the model override, not the production llama-3.3-70b. the numbers describe the 8b model on this retrieval setup. the production model was not evaluated.
+- **the quality ratings are mine, from a single rater**, with no second rater to check agreement, on 30 questions. a difference of one or two answers moves the percentages a lot.
 
 ### automated metrics
 
@@ -62,7 +71,7 @@ ran 30 questions across 7 categories on the deployed system. mix of in-corpus qu
 | answers with citations | 19/30 (63%) |
 | hallucinated paper ids | 1 (in edge category) |
 
-### human-rated metrics (n=30)
+### human-rated metrics (n=30, single rater)
 
 | metric | result |
 |---|---|
@@ -84,12 +93,13 @@ ran 30 questions across 7 categories on the deployed system. mix of in-corpus qu
 
 ### what this tells us
 
-- the system reliably refuses unrelated questions (4.80/5 abstention quality)
-- it almost never invents paper ids (98.25% citation precision)
-- but 4 out of 14 cases where it should have refused, it answered anyway (29% over-confident rate)
-- edge cases (very short or excessively long queries) are the main failure mode
+- the five off-topic questions scored 4.80/5 on average, the best category
+- 56 of 57 citations pointed at a paper that was actually retrieved (98.25%). the one miss was in the edge category and is what the server-side citation check now removes
+- 4 of the 14 abstention judgments were wrong: in two cases it answered when it should have refused (questions 15 and 16), in one it refused a question the corpus could answer (question 2, attention in transformers), and one answer to "deep learning" was rated as hallucinated
+- all 11 answers without citations are refusals, so 19/30 is not a failure rate
+- edge cases (a two-word query and a very long abstract one) are the main failure mode, and there are only two of them
 
-reproduce locally:
+reproduce:
 
 ```bash
 python eval/run_eval.py             # hit deployed api with 30 questions
@@ -97,6 +107,16 @@ python eval/citation_precision.py   # automated citation check
 python eval/build_human_eval.py     # generate csv to grade by hand
 python eval/score_human_eval.py     # aggregate human ratings
 ```
+
+the committed `results.json`, `citation_report.json`, `human_eval.csv` and `human_eval_report.txt` are the run behind the tables. a test recomputes the headline numbers from those files, so the readme cannot drift from them unnoticed.
+
+## limitations
+
+- retrieval always returns the top 5 abstracts, with no relevance cut-off. whether the answer is grounded is left to the llm, which is why some off-topic questions still got answers.
+- very short queries ("deep learning") retrieve poorly. no query rewriting or embedding query prefix was tried.
+- 167 papers from one fetch. answers about anything newer or outside those papers will be wrong or refused.
+- answers use the abstract only, never the full text.
+- the evaluation covers the 8b model, 30 questions and one rater.
 
 ## run locally
 
@@ -110,8 +130,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 echo "GROQ_API_KEY=your_key_here" > .env
 
-# fetch papers (one time, ~10 min)
+# the repo already includes data/raw/metadata/papers.json (167 papers). to refetch (one time, ~10 min):
 python backend/fetch_arxiv.py
+
+# build the vector store (the server also does this by itself on first boot if it is empty)
 python backend/ingest_abstracts.py
 
 # run
@@ -127,6 +149,30 @@ npm run dev
 ```
 
 open http://localhost:5173.
+
+## api
+
+`POST /ask` with `{"query": "...", "top_k": 5, "model": null}` returns:
+
+| field | meaning |
+|---|---|
+| `answer` | the cited answer |
+| `sources` | the retrieved papers (id, title, section) |
+| `retrieved_count` | how many chunks were retrieved |
+| `model` | the groq model used |
+| `abstained` | true when the answer contains the refusal sentence |
+| `invalid_citations` | ids the model cited that were not retrieved, removed from `answer` |
+
+errors: 400 for a model that is not allowed, 422 for a bad request, 429 for the per-client limit or groq's own limit, 503 while the server is still loading. `GET /health` returns the chunk count.
+
+## tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+the tests use a fake retriever and a fake llm client, so they need no groq key and no model download, and they cover the api, the citation check, the rate limiter, ingestion records and the evaluation numbers. retrieval quality and the live groq calls are not tested. ci runs the tests and builds the frontend.
 
 ## roadmap
 

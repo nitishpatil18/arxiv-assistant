@@ -78,6 +78,8 @@ def main():
                 "retrieved_count": data["retrieved_count"],
                 "latency_s": latency,
                 "model_used": data.get("model"),
+                "abstained": data.get("abstained"),
+                "invalid_citations": data.get("invalid_citations", []),
                 "error": None,
             })
             preview = data["answer"][:140].replace("\n", " ")

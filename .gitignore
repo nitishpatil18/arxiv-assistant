@@ -30,9 +30,15 @@ data/chroma/
 # node (week 2)
 node_modules/
 dist/
-build/!frontend/.env.production
+build/
+
+# the one env file that is committed: it only holds the public api url
+!frontend/.env.production
 
 # deployment artifacts (managed in separate hf-space repo)
 hf-space/
 space/
 Dockerfile
+
+# pytest
+.pytest_cache/

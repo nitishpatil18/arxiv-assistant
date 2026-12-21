@@ -3,9 +3,6 @@ retrieve.py
 load chromadb collection and run semantic search.
 run as cli: python backend/retrieve.py
 """
-import chromadb
-from sentence_transformers import SentenceTransformer
-
 try:
     from backend.config import CHROMA_DIR, EMBEDDING_MODEL, COLLECTION_NAME, TOP_K
 except ImportError:
@@ -14,6 +11,10 @@ except ImportError:
 
 class Retriever:
     def __init__(self):
+        # imported here so the rest of the backend (and its tests) load without torch
+        import chromadb
+        from sentence_transformers import SentenceTransformer
+
         print(f"loading embedding model: {EMBEDDING_MODEL}")
         self.model = SentenceTransformer(EMBEDDING_MODEL)
         self.client = chromadb.PersistentClient(path=str(CHROMA_DIR))
@@ -22,7 +23,7 @@ class Retriever:
         except Exception as e:
             raise RuntimeError(
                 f"collection '{COLLECTION_NAME}' not found. "
-                f"run `python backend/ingest.py` first.\noriginal: {e}"
+                f"run `python backend/ingest_abstracts.py` first.\noriginal: {e}"
             )
         print(f"loaded collection with {self.collection.count()} chunks\n")
 
