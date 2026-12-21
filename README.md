@@ -18,12 +18,12 @@ a rag system over arxiv papers. ask questions in plain english, get cited answer
 ## architecture
 react ui  →  fastapi backend  →  chromadb (vector store)
 ↓
-groq api (llama 3.3 70b)
+groq api (gpt-oss-120b)
 
 - **embeddings**: `BAAI/bge-small-en-v1.5` (cpu-friendly, 130mb)
 - **vector store**: chromadb with hnsw index, 167 abstract chunks
 - **retrieval**: top-5 cosine similarity over abstracts
-- **llm**: llama 3.3 70b via groq (free tier, sub-second inference)
+- **llm**: `openai/gpt-oss-120b` via groq's free tier (low reasoning effort), set with the `GROQ_MODEL` environment variable
 - **prompt design**: forced citation format, instructed to abstain on missing context
 - **first-boot ingestion**: auto-ingests from cached metadata if vector store is empty
 
@@ -49,7 +49,10 @@ prompt instructs the llm to cite paper ids inline as `[2604.25481v1]`. the front
 huggingface spaces has ephemeral disk. server checks if chromadb is empty on boot and re-ingests from a 324kb metadata json if so. takes ~2 min on cpu, no manual setup.
 
 **model override for evaluation runs**
-production uses llama-3.3-70b-versatile. eval scripts can switch to llama-3.1-8b-instant via the `model` field on `/ask`, which has a higher daily limit on groq's free tier, so batch runs do not use up the production quota. only those two models are accepted, because the groq key is shared by everyone who calls the api.
+production uses `openai/gpt-oss-120b`. eval scripts can switch to `openai/gpt-oss-20b` via the `model` field on `/ask`, so batch runs do not use up the production model's quota. only those two models are accepted, because the groq key is shared by everyone who calls the api.
+
+**why not llama**
+the app originally used llama-3.3-70b-versatile, and the evaluation below used llama-3.1-8b-instant. in december 2026 groq started returning `model_not_found` for both with this project's key, so the deployment moved to gpt-oss. if groq refuses a request, `/ask` answers 502 with a short reason instead of a generic error.
 
 **abuse limits**
 `/ask` allows 20 requests per minute per client (`RATE_LIMIT_PER_MIN`, 0 turns it off). the limiter is in memory and trusts the `x-forwarded-for` header, so it limits normal traffic and protects the shared quota but would not stop a determined attacker.
@@ -60,7 +63,7 @@ ran 30 questions across 7 categories against the deployed api. mix of in-corpus 
 
 two things to know before reading the numbers:
 
-- **the evaluation used llama-3.1-8b-instant**, through the model override, not the production llama-3.3-70b. the numbers describe the 8b model on this retrieval setup. the production model was not evaluated.
+- **the evaluation used llama-3.1-8b-instant**, through the model override, and the deployment has since moved to gpt-oss-120b (see design decisions). the numbers describe the old 8b model on this retrieval setup. the current model has not been evaluated, so treat them as a baseline and not as the quality of what is live now.
 - **the quality ratings are mine, from a single rater**, with no second rater to check agreement, on 30 questions. a difference of one or two answers moves the percentages a lot.
 
 ### automated metrics

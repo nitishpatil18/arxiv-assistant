@@ -1,7 +1,7 @@
 """
 run_eval.py
 hit the deployed api with 30 questions, save responses for analysis.
-uses llama-3.1-8b-instant via the model override (5x daily quota of 70b).
+uses the smaller model (EVAL_MODEL in backend/config.py) via the model override.
 respects rate limits with delay + retry.
 run from project root: python eval/run_eval.py
 """
@@ -15,9 +15,10 @@ API_URL = "https://nitishpatil18-arxiv-assistant.hf.space/ask"
 QUESTIONS_FILE = Path(__file__).parent / "questions.json"
 RESULTS_FILE = Path(__file__).parent / "results.json"
 
-# use the 8b model for eval (5x daily quota vs 70b).
-# production keeps using 70b automatically (no model override = default).
-EVAL_MODEL = "llama-3.1-8b-instant"
+# use the smaller model for eval so batch runs do not use the production model's quota.
+# production keeps using its default model automatically (no model override).
+# the committed results.json was produced with llama-3.1-8b-instant, before this changed.
+EVAL_MODEL = "openai/gpt-oss-20b"
 
 DELAY_BETWEEN_REQUESTS = 4  # seconds
 MAX_RETRIES = 3

@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.config import ALLOWED_MODELS, GROQ_MODEL
+from backend.config import ALLOWED_MODELS, EVAL_MODEL, GROQ_MODEL
 from backend.ratelimit import RateLimiter
 from backend.server import create_app
 
@@ -77,12 +77,12 @@ def test_ask_validates_input(payload):
 
 def test_model_override_allowed_and_rejected():
     client, _ = make()
-    ok = client.post("/ask", json={"query": "what is rag", "model": "llama-3.1-8b-instant"})
-    assert ok.status_code == 200 and ok.json()["model"] == "llama-3.1-8b-instant"
+    ok = client.post("/ask", json={"query": "what is rag", "model": EVAL_MODEL})
+    assert ok.status_code == 200 and ok.json()["model"] == EVAL_MODEL
     bad = client.post("/ask", json={"query": "what is rag", "model": "some-huge-model"})
     assert bad.status_code == 400
-    assert "llama-3.1-8b-instant" in bad.json()["detail"]
-    assert "llama-3.1-8b-instant" in ALLOWED_MODELS and GROQ_MODEL in ALLOWED_MODELS
+    assert EVAL_MODEL in bad.json()["detail"]
+    assert ALLOWED_MODELS == {GROQ_MODEL, EVAL_MODEL}
 
 
 def test_no_results_is_404():
@@ -128,3 +128,15 @@ def test_cors_allows_the_deployed_frontend_only():
     assert client.options("/ask", headers=h).headers["access-control-allow-origin"] == "https://arxiv-assistant-ashen.vercel.app"
     h["Origin"] = "https://evil.example"
     assert "access-control-allow-origin" not in client.options("/ask", headers=h).headers
+
+
+def test_provider_rejection_is_a_clear_502():
+    class ModelNotFound(Exception):
+        status_code = 404
+
+    def boom(*a, **k):
+        raise ModelNotFound("model_not_found: the model does not exist or you do not have access")
+    client, _ = make(answer_fn=boom)
+    r = client.post("/ask", json={"query": "what is rag"})
+    assert r.status_code == 502
+    assert "model unavailable or key invalid" in r.json()["detail"]

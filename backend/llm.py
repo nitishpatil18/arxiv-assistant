@@ -47,7 +47,7 @@ def is_abstention(text: str) -> bool:
 def answer(query: str, retrieved: list[dict], model: str | None = None, client=None) -> dict:
     """
     call groq with retrieved context. return answer + sources used.
-    model: optional override (e.g. 'llama-3.1-8b-instant'). falls back to GROQ_MODEL.
+    model: optional override (e.g. 'openai/gpt-oss-20b'). falls back to GROQ_MODEL.
     client: a groq-like client, for tests. built from GROQ_API_KEY when not given.
 
     citations to papers that were not retrieved are removed from the answer text and
@@ -70,6 +70,10 @@ Context (retrieved arxiv excerpts):
 
 Answer the question using only the context above. Cite paper ids inline like [2604.25481v1]."""
 
+    kwargs = {}
+    if chosen_model.startswith("openai/gpt-oss"):
+        # reasoning models think before answering. low effort keeps latency and token use down.
+        kwargs["extra_body"] = {"reasoning_effort": "low"}
     resp = client.chat.completions.create(
         model=chosen_model,
         messages=[
@@ -78,6 +82,7 @@ Answer the question using only the context above. Cite paper ids inline like [26
         ],
         max_tokens=LLM_MAX_TOKENS,
         temperature=LLM_TEMPERATURE,
+        **kwargs,
     )
 
     text, invalid = check_citations(

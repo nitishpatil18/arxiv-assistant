@@ -46,8 +46,8 @@ def test_answer_detects_abstention():
 
 def test_model_override_and_default():
     c = FakeClient("ok")
-    assert llm.answer("q", RETRIEVED, model="llama-3.1-8b-instant", client=c)["model"] == "llama-3.1-8b-instant"
-    assert c.calls[-1]["model"] == "llama-3.1-8b-instant"
+    assert llm.answer("q", RETRIEVED, model="some-other-model", client=c)["model"] == "some-other-model"
+    assert c.calls[-1]["model"] == "some-other-model"
     assert llm.answer("q", RETRIEVED, client=c)["model"] == llm.GROQ_MODEL
 
 
@@ -68,3 +68,11 @@ def test_missing_key_is_a_clear_error(monkeypatch):
     monkeypatch.setattr(llm, "GROQ_API_KEY", "")
     with pytest.raises(RuntimeError, match="GROQ_API_KEY"):
         llm.answer("q", RETRIEVED)
+
+
+def test_gpt_oss_models_get_low_reasoning_effort_others_do_not():
+    c = FakeClient("ok")
+    llm.answer("q", RETRIEVED, model="openai/gpt-oss-120b", client=c)
+    assert c.calls[-1]["extra_body"] == {"reasoning_effort": "low"}
+    llm.answer("q", RETRIEVED, model="some-other-model", client=c)
+    assert "extra_body" not in c.calls[-1]

@@ -166,6 +166,10 @@ def create_app(retriever=None, answer_fn=None, limiter=None) -> FastAPI:
             msg = str(e)
             if "rate_limit" in msg.lower() or "429" in msg:
                 raise HTTPException(status_code=429, detail="upstream rate limit reached, try again shortly")
+            if getattr(e, "status_code", None) in (400, 401, 403, 404):
+                # groq refused the call: bad key, or the model is not available to this key
+                log.error("llm provider rejected the request: %s", msg)
+                raise HTTPException(status_code=502, detail="llm provider rejected the request (model unavailable or key invalid)")
             log.exception("ask failed")
             raise HTTPException(status_code=500, detail="internal error")
 
