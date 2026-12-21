@@ -1,4 +1,4 @@
-from backend.citations import check_citations, cited_ids
+from backend.citations import check_citations, cited_ids, normalize_citations
 
 
 def test_cited_ids_order_and_dedupe():
@@ -31,3 +31,19 @@ def test_invalid_id_repeated_is_removed_everywhere_and_reported_once():
 
 def test_no_citations_at_all():
     assert check_citations("no citations here", {"2604.25448v1"}) == ("no citations here", [])
+
+
+def test_normalizes_lenticular_brackets():
+    assert normalize_citations("grounded 【2604.25313v1】.") == "grounded [2604.25313v1]."
+    assert normalize_citations("x 【2604.25313v1†L3-L9】 y") == "x [2604.25313v1] y"
+
+
+def test_splits_ids_grouped_in_one_bracket():
+    assert normalize_citations("see [2604.25313v1, 2604.25448v1]") == "see [2604.25313v1] [2604.25448v1]"
+    assert normalize_citations("see [2604.25313v1; 2604.25448v1; 2604.25289v1]") == \
+        "see [2604.25313v1] [2604.25448v1] [2604.25289v1]"
+
+
+def test_normalize_leaves_ordinary_text_and_single_citations_alone():
+    text = "plain [2604.25313v1] and [1] and 【note】 stay"
+    assert normalize_citations(text) == text

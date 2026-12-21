@@ -7,10 +7,10 @@ from groq import Groq
 
 try:
     from backend.config import GROQ_API_KEY, GROQ_MODEL, LLM_MAX_TOKENS, LLM_TEMPERATURE
-    from backend.citations import check_citations
+    from backend.citations import check_citations, normalize_citations
 except ImportError:
     from config import GROQ_API_KEY, GROQ_MODEL, LLM_MAX_TOKENS, LLM_TEMPERATURE
-    from citations import check_citations
+    from citations import check_citations, normalize_citations
 
 ABSTAIN_PHRASE = "I don't have enough information in the retrieved papers"
 LLM_TIMEOUT_SEC = 30.0
@@ -85,9 +85,8 @@ Answer the question using only the context above. Cite paper ids inline like [26
         **kwargs,
     )
 
-    text, invalid = check_citations(
-        resp.choices[0].message.content or "", {r["paper_id"] for r in retrieved}
-    )
+    raw = normalize_citations(resp.choices[0].message.content or "")
+    text, invalid = check_citations(raw, {r["paper_id"] for r in retrieved})
     return {
         "answer": text,
         "abstained": is_abstention(text),

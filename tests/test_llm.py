@@ -76,3 +76,10 @@ def test_gpt_oss_models_get_low_reasoning_effort_others_do_not():
     assert c.calls[-1]["extra_body"] == {"reasoning_effort": "low"}
     llm.answer("q", RETRIEVED, model="some-other-model", client=c)
     assert "extra_body" not in c.calls[-1]
+
+
+def test_answer_normalizes_model_citation_styles_before_checking():
+    reply = "RAG retrieves evidence 【2604.25448v1】. More [2604.25289v1, 2604.77777v1]."
+    out = llm.answer("q", RETRIEVED, client=FakeClient(reply))
+    assert out["answer"] == "RAG retrieves evidence [2604.25448v1]. More [2604.25289v1]."
+    assert out["invalid_citations"] == ["2604.77777v1"]
